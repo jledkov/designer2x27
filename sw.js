@@ -1,5 +1,5 @@
 /* App-shell cache, offline-first. Bump the number in CACHE whenever you change any file below. */
-const CACHE = 'designer2x27-v8';
+const CACHE = 'designer2x27-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,7 @@ const ASSETS = [
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
+  './icon-1024.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
   './favicon.ico',

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4 (2026-12-26)
+
+- App icon and Open Graph cover now use the owner artwork: Dx / 27 on red, and the 1200×630 share image.
+
 ## 1.0.3 (2026-12-26)
 
 - Language is chosen on the second screen and can be changed in Settings. The whole quiz, result and card switch between English and Russian.

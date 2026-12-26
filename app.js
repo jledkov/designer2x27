@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'designer2x27';
-  const VERSION = '1.0.3';
+  const VERSION = '1.0.4';
   const SITE = 'https://designer2x27.ledkov.design/';
   const POINTS = [
     [0, 1, 1, 3],
