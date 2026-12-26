@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.2 (2026-12-26)
+
+- Quiz drops the name, step count, progress bar, answer numbers and keyboard hint. Answers end with an arrow.
+- Share card shows the question, risk, archetype, explanation and site address only.
+
 ## 1.0.1 (2026-12-26)
 
 - Welcome keeps the name, headline and button only.

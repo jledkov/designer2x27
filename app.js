@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'designer2x27';
-  const VERSION = '1.0.1';
+  const VERSION = '1.0.2';
   const SITE = 'https://designer2x27.ledkov.design/';
   const POINTS = [
     [0, 1, 1, 3],
@@ -251,6 +251,14 @@
     return idx;
   }
 
+  function sentenceCase(name) {
+    return name.charAt(0) + name.slice(1).toLowerCase();
+  }
+
+  function optionLabel(text) {
+    return esc(text).replace(/(\S+)$/, '<span class="opt-tail ds-arrow">$1</span>');
+  }
+
   function forecast() {
     const ans = [0, 1, 2, 3, 4, 5].map(function (i) { return S.ans[i]; });
     const sc = scoreOf(ans);
@@ -292,24 +300,16 @@
   const screens = {
     question: function () {
       const q = QUESTIONS[S.qi];
-      const n = String(S.qi + 1).padStart(2, '0');
-      const pct = Math.round(((S.qi + 1) / 6) * 100);
       return '<section>' +
-        '<div class="topbar">' +
-        (S.qi > 0 ? '<button class="ds-textbutton ds-arrow-start" data-a="back" type="button">Back</button>' : '<span class="ds-t-label ds-muted">Designer2X27</span>') +
-        '<div class="ds-t-label ds-muted">' + n + ' / 06</div>' +
-        '</div>' +
-        '<div class="progress" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="' + (S.qi + 1) + '"><div class="progress__fill" style="width:' + pct + '%"></div></div>' +
-        '<h1 class="ds-t-question q-block">' + q.q + '</h1>' +
+        (S.qi > 0 ? '<div class="topbar"><button class="ds-textbutton ds-arrow-start" data-a="back" type="button">Back</button></div>' : '') +
+        '<h1 class="ds-t-question q-block' + (S.qi === 0 ? ' q-block--first' : '') + '">' + q.q + '</h1>' +
         '<div class="options" role="radiogroup" aria-label="' + esc(q.q) + '">' +
         q.options.map(function (o, i) {
           const on = S.ans[S.qi] === i;
           return '<button class="ds-option" type="button" role="radio" data-a="answer" data-v="' + i + '" aria-checked="' + on + '">' +
-            (i + 1) + '  ' + o + '</button>';
+            optionLabel(o) + '</button>';
         }).join('') +
-        '</div>' +
-        '<p class="ds-t-caption ds-muted block">Keys: 1–4 pick, Enter continues, Backspace goes back.</p>' +
-        '</section>';
+        '</div></section>';
     },
     handle: function () {
       return '<section>' +
@@ -441,21 +441,9 @@
     x.fillStyle = accent; x.fillRect(0, 0, 1080, 1080);
     x.textBaseline = 'alphabetic';
     x.fillStyle = onAccent;
-    if ('letterSpacing' in x) x.letterSpacing = '2.6px';
-    x.font = F(700, 22);
-    x.fillText('DESIGNER2X27', 72, 96);
-    x.textAlign = 'right';
-    x.fillText('2027 FORECAST', 1008, 96);
-    x.textAlign = 'left';
-    x.strokeStyle = onAccent;
-    x.lineWidth = 2;
-    x.beginPath(); x.moveTo(72, 128); x.lineTo(1008, 128); x.stroke();
-    x.font = F(600, 20);
-    if ('letterSpacing' in x) x.letterSpacing = '0px';
-    x.fillText('SCORE  ' + f.total + ' / 18', 72, 176);
 
     const maxW = 936;
-    let y = 348;
+    let y = 332;
 
     function drawLines(text, font, size, gap, tracking) {
       x.fillStyle = onAccent;
@@ -467,23 +455,18 @@
       });
     }
 
-    drawLines(f.displayName.toUpperCase(), F(700, 22), 22, 10, '2.2px');
+    drawLines('Will I still be a designer in 2027?', F(800, 44), 44, 10, '-1.4px');
+    y += 18;
+    drawLines(f.risk + '%', F(900, 120), 120, 12, '-4px');
     y += 8;
-    const nameSize = f.arch.name.length > 22 ? 48 : 56;
-    drawLines(f.arch.name, F(800, nameSize), nameSize, 8, '-1.6px');
-    y += 10;
-    drawLines(f.risk + '%', F(900, 84), 84, 18, '-3px');
-    drawLines(f.risk + '% — ' + f.note, F(600, 24), 24, 8, '0px');
-    y += 6;
-    drawLines(f.roast, F(700, 28), 28, 8, '-0.4px');
+    drawLines(sentenceCase(f.arch.name), F(800, 48), 48, 10, '-1.4px');
+    y += 16;
+    drawLines(f.roast, F(600, 28), 28, 8, '-0.3px');
 
-    x.strokeStyle = onAccent;
-    x.beginPath(); x.moveTo(72, 812); x.lineTo(1008, 812); x.stroke();
     x.fillStyle = onAccent;
-    x.font = F(600, 20);
+    x.font = F(600, 22);
     if ('letterSpacing' in x) x.letterSpacing = '0px';
-    x.fillText('designer2x27  ·  ledkov.design', 72, 868);
-    x.fillText('Share the middle. The feed will crop the rest.', 72, 908);
+    x.fillText('designer2X27.ledkov.design', 72, 980);
 
     return new Promise(function (res) { c.toBlob(res, 'image/png'); });
   }

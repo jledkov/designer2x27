@@ -28,19 +28,10 @@
 
 .topbar .ds-textbutton { min-height: var(--space-6); }
 
-.progress {
-  margin-top: var(--space-2);
-  height: var(--space-half);
-  background: var(--muted);
-}
-
-.progress__fill {
-  height: 100%;
-  background: var(--ink);
-}
-
 .q-block { margin-top: var(--space-4); }
+.q-block--first { margin-top: var(--space-5); }
 .options { margin-top: var(--space-5); }
+.opt-tail { white-space: nowrap; }
 
 .handle-field {
   min-height: var(--space-6);

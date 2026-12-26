@@ -18,7 +18,7 @@ This is a PWA built on **LEDS**, Ivan Ledkov's design system (plain CSS, no buil
 - Meta: one `<h1>` and at least 40 words of real text in the static HTML; title at most 60 characters; description 120-160; absolute https canonical, `og:url` equal to it; OG image 1200 x 630; JSON-LD `WebApplication`. Details: META-SEO.md.
 - Accessible: real buttons and links, ARIA state (`aria-checked`, `aria-selected`), 44 px touch targets, never block zoom.
 - Install prompts only after the user has completed something once; iOS gets the "Share, then Add to Home Screen" hint.
-- The share card is a 1080×1080 PNG. Core copy stays inside the middle vertical third (`y = 320..760`).
+- The share card is a 1080×1080 PNG. Core copy stays inside the middle vertical third (`y = 320..760`). The site address sits lower.
 
 ## Before you finish
 
