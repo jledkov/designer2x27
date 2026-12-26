@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.3 (2026-12-26)
+
+- Language is chosen on the second screen and can be changed in Settings. The whole quiz, result and card switch between English and Russian.
+- Quiz answers are shuffled, so the strongest option is no longer always last.
+- The How Many Agents line on the result is black. Share is the first action, with links for Telegram, X, LinkedIn, WhatsApp and VK.
+
 ## 1.0.2 (2026-12-26)
 
 - Quiz drops the name, step count, progress bar, answer numbers and keyboard hint. Answers end with an arrow.

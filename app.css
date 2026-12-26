@@ -29,7 +29,6 @@
 .topbar .ds-textbutton { min-height: var(--space-6); }
 
 .q-block { margin-top: var(--space-4); }
-.q-block--first { margin-top: var(--space-5); }
 .options { margin-top: var(--space-5); }
 .opt-tail { white-space: nowrap; }
 
@@ -60,12 +59,21 @@
 }
 
 .share-block { margin-top: var(--space-4); }
+.share-nets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
 .block { margin-top: var(--space-6); }
 
 .cross-promo { margin-top: var(--space-6); }
 .promo-lead {
   display: block;
   max-width: 18ch;
+  color: var(--ink);
+  font: var(--text-heading-m);
+  letter-spacing: var(--tracking-heading-m);
 }
 
 .about { margin-top: var(--space-6); }
