@@ -15,40 +15,7 @@
   padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
 }
 
-.welcome-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: var(--space-2);
-}
-
-.ds-poster .ds-toggle > * { color: var(--on-accent); opacity: 0.55; }
-.ds-poster .ds-toggle > [aria-checked="true"] { color: var(--on-accent); opacity: 1; }
-
-.ds-poster .ru-hint,
-.ds-result .ru-hint {
-  margin-top: var(--space-half);
-  color: var(--on-accent);
-  opacity: 0.72;
-  font: var(--text-caption);
-}
-
-.ds-poster .ds-poster__note { max-width: 36ch; }
 #welcome .ds-poster__question { max-width: 16ch; }
-.welcome-about { margin-top: var(--space-2); max-width: 36ch; font: var(--text-caption); opacity: 0.72; }
-.ds-poster .ru-hint { max-width: 36ch; }
-
-.welcome-bottom { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
-.welcome-meta { font: var(--text-caption); opacity: 0.72; }
-
-.ru-hint {
-  display: block;
-  margin-top: var(--space-half);
-  color: var(--muted);
-  font: var(--text-caption);
-}
-
-.ds-option .ru-hint { font-weight: 400; }
 
 .topbar {
   display: flex;
@@ -90,18 +57,25 @@
 
 .stack-actions .ds-action { display: block; }
 
-.roast-line { margin-top: var(--space-3); }
+.result-screen {
+  padding-top: env(safe-area-inset-top, 0px);
+}
 
 .card-preview {
   display: block;
-  width: 100%;
-  margin-top: var(--space-4);
+  max-width: none;
+  width: calc(100% + var(--gutter-app) * 2);
+  margin-inline: calc(var(--gutter-app) * -1);
 }
 
 .share-block { margin-top: var(--space-4); }
 .block { margin-top: var(--space-6); }
 
 .cross-promo { margin-top: var(--space-6); }
+.promo-lead {
+  display: block;
+  max-width: 18ch;
+}
 
 .about { margin-top: var(--space-6); }
 .about p + p { margin-top: var(--space-2); }
@@ -112,8 +86,6 @@
 
 .screen-back { margin-top: var(--space-5); }
 .screen-title { margin-top: var(--space-4); }
-.screen-title + .ds-t-caption,
-.screen-title + .ru-hint { margin-top: var(--space-1); }
 
 .toast {
   position: fixed;

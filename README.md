@@ -12,7 +12,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Data
 
-Language hints, theme, quiz progress and the last result stay in this browser (`localStorage` and `sessionStorage`, keys start with `designer2x27.`). Nothing is sent anywhere. Settings can delete that data.
+Theme, quiz progress and the last result stay in this browser (`localStorage` and `sessionStorage`, keys start with `designer2x27.`). Nothing is sent anywhere. Settings can delete that data.
 
 ## Release
 
