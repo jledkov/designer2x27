@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5 (2026-12-26)
+
+- Share text now includes the site link `https://designer2x27.ledkov.design/`.
+
 ## 1.0.4 (2026-12-26)
 
 - App icon and Open Graph cover now use the owner artwork: Dx / 27 on red, and the 1200×630 share image.
