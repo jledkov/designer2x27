@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'designer2x27';
-  const VERSION = '1.0.4';
+  const VERSION = '1.0.5';
   const SITE = 'https://designer2x27.ledkov.design/';
   const POINTS = [
     [0, 1, 1, 3],
@@ -266,7 +266,7 @@
       saved: 'PNG saved',
       copied: 'Card copied',
       cardQ: 'Will I still be a designer in 2027?',
-      post: 'My 2027 designer forecast: {name} ({risk}% AI-replaceable). Will you still be a designer in 2027?',
+      post: 'My 2027 designer forecast: {name} ({risk}% AI-replaceable). Will you still be a designer in 2027? {url}',
       riskHidden: '{name}, {risk}% AI replacement risk',
       cardAlt: 'Share card: {name}, {risk}% AI replacement risk',
       updated: 'Updated. Reload for the latest version.'
@@ -306,7 +306,7 @@
       saved: 'PNG сохранён',
       copied: 'Карточка скопирована',
       cardQ: 'Останусь ли я дизайнером в 2027?',
-      post: 'Мой прогноз на 2027: {name} ({risk}% риска замены ИИ). Вы всё ещё будете дизайнером в 2027?',
+      post: 'Мой прогноз на 2027: {name} ({risk}% риска замены ИИ). Вы всё ещё будете дизайнером в 2027? {url}',
       riskHidden: '{name}, {risk}% риска замены ИИ',
       cardAlt: 'Карточка: {name}, {risk}% риска замены ИИ',
       updated: 'Обновлено. Перезагрузите страницу.'
@@ -462,9 +462,9 @@
     const url = SITE;
     const items = [
       ['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(text)],
-      ['X', 'https://x.com/intent/tweet?text=' + encodeURIComponent(text) + '&url=' + encodeURIComponent(url)],
+      ['X', 'https://x.com/intent/tweet?text=' + encodeURIComponent(text)],
       ['LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url=' + encodeURIComponent(url)],
-      ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text + ' ' + url)],
+      ['WhatsApp', 'https://wa.me/?text=' + encodeURIComponent(text)],
       ['VK', 'https://vk.com/share.php?url=' + encodeURIComponent(url) + '&title=' + encodeURIComponent(text)]
     ];
     return '<div class="share-nets">' + items.map(function (it) {
@@ -684,7 +684,7 @@
   }
   function postText() {
     const f = forecast();
-    return t('post', { name: f.name, risk: f.risk });
+    return t('post', { name: f.name, risk: f.risk, url: SITE });
   }
   function saveImage(blob) {
     const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -697,7 +697,7 @@
     if (!blob) return;
     const file = new File([blob], fileName(), { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      try { await navigator.share({ files: [file], text: postText(), title: 'Designer2X27' }); } catch (e) {}
+      try { await navigator.share({ files: [file], text: postText(), url: SITE, title: 'Designer2X27' }); } catch (e) {}
       return;
     }
     if (navigator.share) {

@@ -1,5 +1,5 @@
 /* App-shell cache, offline-first. Bump the number in CACHE whenever you change any file below. */
-const CACHE = 'designer2x27-v9';
+const CACHE = 'designer2x27-v10';
 const ASSETS = [
   './',
   './index.html',
