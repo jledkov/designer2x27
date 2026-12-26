@@ -1,0 +1,96 @@
+/* Designer2X27: layout that belongs to this app only.
+   Colours, type, spacing and components come from LEDS (leds.css). */
+
+.noscript { padding: var(--space-3); }
+
+#welcome.ds-poster {
+  max-width: var(--col-app);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: max(var(--space-3), env(safe-area-inset-left, 0px)) max(var(--space-3), env(safe-area-inset-right, 0px));
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+#app > section {
+  padding-bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+}
+
+#welcome .ds-poster__question { max-width: 16ch; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--space-6);
+  margin-top: var(--space-5);
+}
+
+.topbar .ds-textbutton { min-height: var(--space-6); }
+
+.q-block { margin-top: var(--space-4); }
+.q-block--first { margin-top: var(--space-5); }
+.options { margin-top: var(--space-5); }
+.opt-tail { white-space: nowrap; }
+
+.handle-field {
+  min-height: var(--space-6);
+  margin-top: var(--space-4);
+  resize: none;
+}
+
+.stack-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.stack-actions .ds-action { display: block; }
+
+.result-screen {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.card-preview {
+  display: block;
+  max-width: none;
+  width: calc(100% + var(--gutter-app) * 2);
+  margin-inline: calc(var(--gutter-app) * -1);
+}
+
+.share-block { margin-top: var(--space-4); }
+.block { margin-top: var(--space-6); }
+
+.cross-promo { margin-top: var(--space-6); }
+.promo-lead {
+  display: block;
+  max-width: 18ch;
+}
+
+.about { margin-top: var(--space-6); }
+.about p + p { margin-top: var(--space-2); }
+.about-links { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-2); }
+.about-ver { margin-top: var(--space-3); color: var(--muted); font: var(--text-caption); }
+
+.install-steps { margin-top: var(--space-1); color: var(--muted); font: var(--text-caption); }
+
+.screen-back { margin-top: var(--space-5); }
+.screen-title { margin-top: var(--space-4); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.update-toast {
+  position: fixed;
+  left: var(--gutter-app);
+  right: var(--gutter-app);
+  bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  cursor: pointer;
+}

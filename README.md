@@ -1,2 +1,23 @@
-# designer2x27
-Designer2X27 — Will you still be a designer in 2027? Interactive roast forecast PWA.
+# Designer2X27
+
+Will you still be a designer in 2027? A roast forecast for product designers: six brutal questions, one archetype, an AI replacement risk, and a square card to share. Answers stay in your browser.
+
+A PWA built on [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds): plain HTML and CSS, no build step.
+
+## Run
+
+```bash
+python3 -m http.server 8000   # then open http://localhost:8000/
+```
+
+## Data
+
+Theme, quiz progress and the last result stay in this browser (`localStorage` and `sessionStorage`, keys start with `designer2x27.`). Nothing is sent anywhere. Settings can delete that data.
+
+## Release
+
+Bump the version in `CHANGELOG.md` and Settings, bump `CACHE` in `sw.js`, run the LEDS PWA check, deploy to `https://designer2x27.ledkov.design/`.
+
+## License
+
+MIT

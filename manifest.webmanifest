@@ -1,0 +1,19 @@
+{
+  "id": "/",
+  "name": "Designer2X27",
+  "short_name": "Designer2X27",
+  "description": "Six brutal questions for designers. Get your 2027 archetype, AI replacement risk, and one survival move. Answers stay in your browser.",
+  "lang": "en",
+  "categories": ["productivity"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F3EE",
+  "theme_color": "#E12D1B",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
