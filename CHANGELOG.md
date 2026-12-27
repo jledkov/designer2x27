@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6 (2026-12-27)
+
+- Page views are counted with Vercel Web Analytics. Quiz answers still stay in the browser.
+
 ## 1.0.5 (2026-12-26)
 
 - Share text now includes the site link `https://designer2x27.ledkov.design/`.
