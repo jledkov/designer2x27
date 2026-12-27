@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'designer2x27';
-  const VERSION = '1.0.5';
+  const VERSION = '1.0.6';
   const SITE = 'https://designer2x27.ledkov.design/';
   const POINTS = [
     [0, 1, 1, 3],
@@ -262,7 +262,7 @@
       del: 'Delete my data',
       delConfirm: 'Sure? Tap again to delete',
       delSub: 'Language, theme and the last result stay only in this browser.',
-      about: 'Made by Ivan Ledkov. Your answers never leave your browser.',
+      about: 'Made by Ivan Ledkov. Your answers stay in your browser. Page views are counted with Vercel Web Analytics.',
       saved: 'PNG saved',
       copied: 'Card copied',
       cardQ: 'Will I still be a designer in 2027?',
@@ -302,7 +302,7 @@
       del: 'Удалить мои данные',
       delConfirm: 'Точно? Нажмите ещё раз',
       delSub: 'Язык, тема и последний результат хранятся только в этом браузере.',
-      about: 'Сделал Иван Ледков. Ответы не покидают ваш браузер.',
+      about: 'Сделал Иван Ледков. Ответы остаются в браузере. Просмотры страниц считает Vercel Web Analytics.',
       saved: 'PNG сохранён',
       copied: 'Карточка скопирована',
       cardQ: 'Останусь ли я дизайнером в 2027?',

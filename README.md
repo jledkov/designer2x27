@@ -12,7 +12,7 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 
 ## Data
 
-Language, theme, quiz progress and the last result stay in this browser (`localStorage` and `sessionStorage`, keys start with `designer2x27.`). Nothing is sent anywhere. Settings can delete that data.
+Language, theme, quiz progress and the last result stay in this browser (`localStorage` and `sessionStorage`, keys start with `designer2x27.`). Quiz answers are not sent anywhere. Page views are counted with Vercel Web Analytics. Settings can delete the local data.
 
 ## Release
 
