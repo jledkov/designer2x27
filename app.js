@@ -2,7 +2,7 @@
   'use strict';
 
   const KEY = 'designer2x27';
-  const VERSION = '1.0.6';
+  const VERSION = '1.0.7';
   const SITE = 'https://designer2x27.ledkov.design/';
   const POINTS = [
     [0, 1, 1, 3],
@@ -266,9 +266,9 @@
       saved: 'PNG saved',
       copied: 'Card copied',
       cardQ: 'Will I still be a designer in 2027?',
-      post: 'My 2027 designer forecast: {name} ({risk}% AI-replaceable). Will you still be a designer in 2027? {url}',
-      riskHidden: '{name}, {risk}% AI replacement risk',
-      cardAlt: 'Share card: {name}, {risk}% AI replacement risk',
+      post: 'My 2027 designer forecast: {name} ({chance}% chance of still being a designer). Will you still be a designer in 2027? {url}',
+      chanceHidden: '{name}, {chance}% chance of still being a designer',
+      cardAlt: 'Share card: {name}, {chance}% chance of still being a designer',
       updated: 'Updated. Reload for the latest version.'
     },
     ru: {
@@ -306,9 +306,9 @@
       saved: 'PNG сохранён',
       copied: 'Карточка скопирована',
       cardQ: 'Останусь ли я дизайнером в 2027?',
-      post: 'Мой прогноз на 2027: {name} ({risk}% риска замены ИИ). Вы всё ещё будете дизайнером в 2027? {url}',
-      riskHidden: '{name}, {risk}% риска замены ИИ',
-      cardAlt: 'Карточка: {name}, {risk}% риска замены ИИ',
+      post: 'Мой прогноз на 2027: {name} ({chance}% шанс остаться дизайнером). Вы всё ещё будете дизайнером в 2027? {url}',
+      chanceHidden: '{name}, {chance}% шанс остаться дизайнером',
+      cardAlt: 'Карточка: {name}, {chance}% шанс остаться дизайнером',
       updated: 'Обновлено. Перезагрузите страницу.'
     }
   };
@@ -425,6 +425,7 @@
       name: loc(arch.name),
       move: loc(arch.move),
       risk: risk,
+      chance: 100 - risk,
       roast: roast,
       prediction: prediction,
       handle: handle
@@ -511,8 +512,8 @@
     result: function () {
       const f = forecast();
       return '<section class="result-screen">' +
-        '<h1 class="ds-sr-only">' + esc(t('riskHidden', { name: f.name, risk: f.risk })) + '</h1>' +
-        '<img class="card-preview" id="cardPreview" alt="' + esc(t('cardAlt', { name: f.name, risk: f.risk })) + '" width="1080" height="1080">' +
+        '<h1 class="ds-sr-only">' + esc(t('chanceHidden', { name: f.name, chance: f.chance })) + '</h1>' +
+        '<img class="card-preview" id="cardPreview" alt="' + esc(t('cardAlt', { name: f.name, chance: f.chance })) + '" width="1080" height="1080">' +
         '<div class="share-block stack-actions">' +
         '<button class="ds-action ds-arrow" data-a="share" type="button">' + t('share') + '</button>' +
         '<button class="ds-action ds-arrow" data-a="download" type="button">' + t('download') + '</button>' +
@@ -651,7 +652,7 @@
 
     drawLines(t('cardQ'), F(800, 44), 44, 10, '-1.4px');
     y += 18;
-    drawLines(f.risk + '%', F(900, 120), 120, 12, '-4px');
+    drawLines(f.chance + '%', F(900, 120), 120, 12, '-4px');
     y += 8;
     drawLines(sentenceCase(f.name), F(800, 48), 48, 10, '-1.4px');
     y += 16;
@@ -684,7 +685,7 @@
   }
   function postText() {
     const f = forecast();
-    return t('post', { name: f.name, risk: f.risk, url: SITE });
+    return t('post', { name: f.name, chance: f.chance, url: SITE });
   }
   function saveImage(blob) {
     const url = URL.createObjectURL(blob), a = document.createElement('a');

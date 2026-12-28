@@ -1,6 +1,6 @@
 # Designer2X27
 
-Will you still be a designer in 2027? A roast forecast for product designers: six brutal questions, one archetype, an AI replacement risk, and a square card to share. English and Russian. Answers stay in your browser.
+Will you still be a designer in 2027? A roast forecast for product designers: six brutal questions, one archetype, a chance of still being a designer, and a square card to share. English and Russian. Answers stay in your browser.
 
 A PWA built on [LEDS](https://github.com/jledkov/ledkov-design/tree/main/leds): plain HTML and CSS, no build step.
 
