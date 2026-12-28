@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7 (2026-12-28)
+
+- The share card and share text now show the chance of still being a designer in 2027. A 14% replacement risk reads as 86%.
+
 ## 1.0.6 (2026-12-27)
 
 - Page views are counted with Vercel Web Analytics. Quiz answers still stay in the browser.
